@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>木蘭辭：代父從軍記</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: #fdf2f8; } /* Pinkish bg */
+        .comic-panel {
+            transition: transform 0.3s ease;
+        }
+        .comic-panel:hover {
+            transform: scale(1.02);
+        }
+        .emoji-scene {
+            font-size: 6rem;
+            line-height: 1;
+            text-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center min-h-screen p-4">
+
+    <!-- Back Button -->
+    <div class="w-full max-w-3xl mx-auto mb-4">
+        <a href="index.html" class="inline-flex items-center text-rose-600 font-medium hover:text-rose-800 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            返回主頁
+        </a>
+    </div>
+
+    <div class="w-full max-w-3xl bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-rose-200">
+        
+        <!-- Header -->
+        <div class="bg-rose-500 p-6 text-center text-white">
+            <h1 class="text-3xl font-bold mb-2">🌸 木蘭辭：代父從軍記 ⚔️</h1>
+            <p class="text-rose-100">初中中國語文互動教材</p>
+            
+            <!-- Navigation Tabs -->
+            <div class="flex justify-center gap-4 mt-6">
+                <button onclick="switchTab('comic')" id="tab-comic" class="px-6 py-2 rounded-full bg-white text-rose-600 font-bold shadow-lg transform scale-105 transition">
+                    📖 漫畫故事模式
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="px-6 py-2 rounded-full bg-rose-700 text-white font-bold hover:bg-rose-600 shadow transition opacity-80">
+                    📝 挑戰模式 (評估)
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="p-6 min-h-[500px] relative">
+
+            <!-- SECTION: COMIC -->
+            <div id="comic-section" class="flex flex-col items-center h-full justify-between fade-in">
+                
+                <!-- Progress -->
+                <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6">
+                    <div id="comic-progress" class="bg-rose-500 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <!-- Scene Card -->
+                <div class="bg-gray-50 w-full max-w-lg p-6 rounded-2xl border-2 border-gray-200 shadow-inner text-center flex-grow flex flex-col justify-center">
+                    
+                    <!-- Ancient Text -->
+                    <div class="mb-6">
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">原文</span>
+                        <h2 id="scene-text-ancient" class="text-2xl font-bold text-gray-800 mt-2 font-serif leading-relaxed">
+                            唧唧復唧唧，<br>木蘭當戶織。
+                        </h2>
+                    </div>
+
+                    <!-- Visual (Emoji Art) -->
+                    <div id="scene-visual" class="emoji-scene my-4 animate-bounce-slow">
+                        😟🧶
+                    </div>
+
+                    <!-- Modern Interpretation -->
+                    <div class="mt-6 bg-white p-4 rounded-xl border border-rose-100 shadow-sm">
+                        <span class="text-xs font-bold text-rose-400 uppercase tracking-widest">現代廣東話 (Meme 版)</span>
+                        <p id="scene-text-modern" class="text-lg text-rose-600 font-bold mt-1">
+                            嘆氣聲 long gas 過織布聲... 唉，今次大鑊了。
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Controls -->
+                <div class="flex justify-between w-full max-w-lg mt-8">
+                    <button onclick="prevScene()" id="btn-prev" class="px-6 py-3 rounded-xl bg-gray-200 text-gray-500 font-bold hover:bg-gray-300 disabled:opacity-50">
+                        ⬅️ 上一幕
+                    </button>
+                    <button onclick="nextScene()" id="btn-next" class="px-6 py-3 rounded-xl bg-rose-500 text-white font-bold hover:bg-rose-600 shadow-lg hover:shadow-xl transform active:scale-95 transition">
+                        下一幕 ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- SECTION: QUIZ -->
+            <div id="quiz-section" class="hidden flex-col items-center fade-in">
+                
+                <div id="quiz-intro" class="text-center py-10">
+                    <div class="text-6xl mb-4">📜</div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">準備好接受挑戰了嗎？</h2>
+                    <p class="text-gray-600 mb-8">這裡有 5 條關於《木蘭辭》的問題，看看你是否真的讀懂了！</p>
+                    <button onclick="startQuiz()" class="px-8 py-4 bg-rose-600 text-white font-bold rounded-xl text-xl shadow-lg hover:bg-rose-700 hover:scale-105 transition">
+                        開始評估
+                    </button>
+                </div>
+
+                <div id="quiz-game" class="hidden w-full max-w-lg">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-bold text-gray-500">問題 <span id="q-current">1</span>/5</span>
+                        <span class="bg-rose-100 text-rose-600 px-3 py-1 rounded-full text-sm font-bold">得分: <span id="score">0</span></span>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border-2 border-rose-100 shadow-lg mb-6">
+                        <h3 id="question-text" class="text-xl font-bold text-gray-800 leading-relaxed">
+                            題目載入中...
+                        </h3>
+                    </div>
+
+                    <div id="options-container" class="space-y-3">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+
+                <div id="quiz-result" class="hidden text-center py-10">
+                    <div class="text-6xl mb-4">🏆</div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">評估完成！</h2>
+                    <p class="text-xl text-gray-600 mb-6">你的最終得分是：<span id="final-score" class="font-bold text-rose-600 text-3xl"></span> / 5</p>
+                    <div id="feedback-msg" class="text-lg font-bold text-gray-700 mb-8"></div>
+                    <button onclick="resetQuiz()" class="px-6 py-3 bg-gray-500 text-white font-bold rounded-lg hover:bg-gray-600 transition">
+                        再試一次
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- DATA: Story Content ---
+        const storyScenes = [
+            {
+                ancient: "唧唧復唧唧，<br>木蘭當戶織。",
+                visual: "😟🧶🏠",
+                modern: "嘆氣聲 long gas 過織布聲... 唉，木蘭對住部織布機發愁，心情勁灰。"
+            },
+            {
+                ancient: "不聞機杼聲，<br>唯聞女嘆息。",
+                visual: "👂❌🔇💨",
+                modern: "完全聽唔到織布機聲，淨係聽到有人喺度長嗟短嘆。到底做咩事？"
+            },
+            {
+                ancient: "昨夜見軍帖，<br>可汗大點兵。",
+                visual: "📜👴⚔️😨",
+                modern: "原來琴晚收到政府急件（軍帖），皇上要大規模徵兵打仗，每家都要出個男丁！"
+            },
+            {
+                ancient: "阿爺無大兒，<br>木蘭無長兄。",
+                visual: "👴🚫👦👧💡",
+                modern: "慘啦！老豆年紀大，又冇大仔接班。木蘭心諗：「唔通要老豆去送死？唔得！我頂上！」"
+            },
+            {
+                ancient: "東市買駿馬...<br>北市買長鞭。",
+                visual: "🛍️🐎🔨🛡️💸",
+                modern: "Shopping Time！不過唔係買衫，係去東南西北各個街市買戰馬、馬鞍、武器。Full Gear 上陣！"
+            },
+            {
+                ancient: "萬里赴戎機，<br>關山度若飛。",
+                visual: "🚀🏔️🏃‍♀️💨",
+                modern: "即刻飛奔去戰場！雖然路途幾萬里，但木蘭好似開咗 Turbo 咁，跨過一座座高山。"
+            },
+            {
+                ancient: "將軍百戰死，<br>壯士十年歸。",
+                visual: "💀⏳🏠💪",
+                modern: "打仗好殘酷，好多將軍戰死沙場。打咗十年，木蘭終於以此身經百戰嘅強者身份凱旋回歸！"
+            },
+            {
+                ancient: "脫我戰時袍，<br>著我舊時裳。",
+                visual: "👘💄💋✨",
+                modern: "返到屋企即刻除哂啲盔甲，換返以前啲靚衫，化個妝，還原靚靚拳！"
+            },
+            {
+                ancient: "同行十二年，<br>不知木蘭是女郎。",
+                visual: "🤯👬⁉️👀",
+                modern: "啲戰友見到嚇到個心離一離：「嘩！同你做咗成十二年兄弟，原來你係女仔黎架？！」"
+            }
+        ];
+
+        // --- DATA: Quiz Content ---
+        const quizQuestions = [
+            {
+                q: "木蘭為什麼要「代父從軍」？",
+                options: [
+                    "因為她想做大將軍，建立功業。",
+                    "因為父親年老，且家中無長兄。",
+                    "因為可汗指定要木蘭去當兵。",
+                    "因為她想去東市買駿馬。"
+                ],
+                answer: 1
+            },
+            {
+                q: "「東市買駿馬，西市買鞍韉，南市買轡頭，北市買長鞭」運用了什麼修辭手法？",
+                options: [
+                    "擬人法 (Personification)",
+                    "排比法 (Parallelism)",
+                    "明喻法 (Simile)",
+                    "誇張法 (Hyperbole)"
+                ],
+                answer: 1 // Technically 排比+互文, simplifying for Jr Form
+            },
+            {
+                q: "「將軍百戰死，壯士十年歸」這兩句主要想表達什麼？",
+                options: [
+                    "戰爭非常殘酷，且時間漫長。",
+                    "將軍比壯士更容易受傷。",
+                    "木蘭在戰場上死了。",
+                    "這場仗只打了一年就結束。"
+                ],
+                answer: 0
+            },
+            {
+                q: "當戰友發現木蘭是女兒身時，他們的反應是怎樣的？",
+                options: [
+                    "非常憤怒 (Angry)",
+                    "非常驚惶/驚訝 (Shocked)",
+                    "非常冷靜 (Calm)",
+                    "早就知道了 (Known)"
+                ],
+                answer: 1
+            },
+            {
+                q: "木蘭最後拒絕了可汗的什麼賞賜？",
+                options: [
+                    "黃金萬兩",
+                    "尚書郎 (高官厚祿)",
+                    "千里馬",
+                    "大房子"
+                ],
+                answer: 1
+            }
+        ];
+
+        // --- STATE ---
+        let currentSceneIdx = 0;
+        let currentQIdx = 0;
+        let score = 0;
+
+        // --- DOM Elements ---
+        const sceneTextAncient = document.getElementById('scene-text-ancient');
+        const sceneVisual = document.getElementById('scene-visual');
+        const sceneTextModern = document.getElementById('scene-text-modern');
+        const comicProgress = document.getElementById('comic-progress');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+
+        // --- LOGIC: TAB SWITCHING ---
+        function switchTab(tab) {
+            const comicSec = document.getElementById('comic-section');
+            const quizSec = document.getElementById('quiz-section');
+            const btnComic = document.getElementById('tab-comic');
+            const btnQuiz = document.getElementById('tab-quiz');
+
+            if (tab === 'comic') {
+                comicSec.classList.remove('hidden');
+                quizSec.classList.add('hidden');
+                btnComic.classList.remove('opacity-80', 'scale-100', 'bg-rose-700', 'text-white');
+                btnComic.classList.add('bg-white', 'text-rose-600', 'scale-105');
+                btnQuiz.classList.add('opacity-80', 'bg-rose-700', 'text-white');
+                btnQuiz.classList.remove('bg-white', 'text-rose-600');
+            } else {
+                comicSec.classList.add('hidden');
+                quizSec.classList.remove('hidden');
+                // Reset styles inverse
+                btnQuiz.classList.remove('opacity-80', 'bg-rose-700', 'text-white');
+                btnQuiz.classList.add('bg-white', 'text-rose-600', 'scale-105');
+                btnComic.classList.add('opacity-80', 'bg-rose-700', 'text-white');
+                btnComic.classList.remove('bg-white', 'text-rose-600', 'scale-105');
+            }
+        }
+
+        // --- LOGIC: COMIC ---
+        function loadScene(idx) {
+            const scene = storyScenes[idx];
+            sceneTextAncient.innerHTML = scene.ancient;
+            sceneVisual.textContent = scene.visual;
+            sceneTextModern.textContent = scene.modern;
+            
+            // Update Progress
+            const pct = ((idx + 1) / storyScenes.length) * 100;
+            comicProgress.style.width = `${pct}%`;
+
+            // Button states
+            btnPrev.disabled = (idx === 0);
+            if (idx === storyScenes.length - 1) {
+                btnNext.textContent = "去挑戰評估！💪";
+                btnNext.onclick = () => switchTab('quiz');
+            } else {
+                btnNext.textContent = "下一幕 ➡️";
+                btnNext.onclick = nextScene;
+            }
+        }
+
+        function prevScene() {
+            if (currentSceneIdx > 0) {
+                currentSceneIdx--;
+                loadScene(currentSceneIdx);
+            }
+        }
+
+        function nextScene() {
+            if (currentSceneIdx < storyScenes.length - 1) {
+                currentSceneIdx++;
+                loadScene(currentSceneIdx);
+            }
+        }
+
+        // --- LOGIC: QUIZ ---
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-game').classList.remove('hidden');
+            document.getElementById('quiz-game').classList.add('fade-in');
+            currentQIdx = 0;
+            score = 0;
+            updateScore();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQIdx >= quizQuestions.length) {
+                endQuiz();
+                return;
+            }
+
+            const qData = quizQuestions[currentQIdx];
+            document.getElementById('q-current').textContent = currentQIdx + 1;
+            document.getElementById('question-text').textContent = qData.q;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border-2 border-gray-200 hover:border-rose-400 hover:bg-rose-50 transition font-medium text-gray-700";
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(idx, btn, qData.answer);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIdx, btnEl, correctIdx) {
+            const allBtns = document.getElementById('options-container').children;
+            
+            // Disable all buttons
+            for(let btn of allBtns) {
+                btn.disabled = true;
+                btn.classList.add('opacity-60');
+            }
+            btnEl.classList.remove('opacity-60');
+
+            if (selectedIdx === correctIdx) {
+                btnEl.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                btnEl.textContent += " ✅ 答對了！";
+                score++;
+            } else {
+                btnEl.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                btnEl.textContent += " ❌ 答錯了";
+                // Highlight correct one
+                allBtns[correctIdx].classList.add('bg-green-50', 'border-green-500');
+                allBtns[correctIdx].classList.remove('opacity-60');
+                allBtns[correctIdx].textContent += " (正確答案)";
+            }
+
+            updateScore();
+            
+            setTimeout(() => {
+                currentQIdx++;
+                loadQuestion();
+            }, 1500);
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+        }
+
+        function endQuiz() {
+            document.getElementById('quiz-game').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+            
+            const msg = document.getElementById('feedback-msg');
+            if (score === 5) msg.textContent = "太強了！你是當代花木蘭！💯";
+            else if (score >= 3) msg.textContent = "不錯不錯！對課文有基本認識了。👍";
+            else msg.textContent = "還要多讀幾次課文喔！📚";
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-intro').classList.remove('hidden');
+        }
+
+        // Init
+        loadScene(0);
+
+    </script>
+</body>
+</html>
